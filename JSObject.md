@@ -52,7 +52,7 @@ obj.ownProperties(function(err, properties) {
 })
 ```
 
-#### prototype
+### prototype
 
 **prototype(callback)**
 
