@@ -42,7 +42,7 @@ obj.ownPropertyDescriptor('foo', function(descriptor) {
 
 **ownProperties(callback)**
 
-Get all the properties of the object and not it's prototype. Callback gets an object keyed on property name with property descriptor objects as values.
+Get all the properties of the object and not its prototype. Callback gets an object keyed on property name with property descriptor objects as values.
 
 ```javascript
 obj.ownProperties(function(properties) {
