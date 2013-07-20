@@ -30,7 +30,7 @@ obj.ownPropertyNames(function(names) {
 
 **ownPropertyDescriptor(name, callback)**
 
-See [Object.getOwnPropertyDescriptor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor?redirectlocale=en-US&redirectslug=JavaScript%2FReference%2FGlobal_Objects%2FObject%2FgetOwnPropertyDescriptor). Callback is called with an object with properties: `configurable` (boolean), `writable` (boolean), `enumerable` (boolean), and `value` (a primitive or [[JSObject]]).
+See [Object.getOwnPropertyDescriptor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor?redirectlocale=en-US&redirectslug=JavaScript%2FReference%2FGlobal_Objects%2FObject%2FgetOwnPropertyDescriptor). Callback gets an object with properties: `configurable` (boolean), `writable` (boolean), `enumerable` (boolean), and `value` (a primitive or [[JSObject]]).
 
 ```javascript
 obj.ownPropertyDescriptor('foo', function(descriptor) {
@@ -38,16 +38,30 @@ obj.ownPropertyDescriptor('foo', function(descriptor) {
 })
 ```
 
-, ownProperties(), prototype()
+### ownProperties
 
-### connect
+**ownProperties(callback)**
 
-**connect([port], [host], callback)**
-
-Create a remote debugging connection. Port defaults to `6000` and host defaults to `localhost`.
+Get all the properties of the object and not it's prototype. Callback gets an object keyed on property name with property descriptor objects as values.
 
 ```javascript
-client.connect(function(err) {
-  console.log("connection established")
-});
+obj.ownProperties(function(properties) {
+  for (name in properties) {
+    console.log(name + ": " + properties[name].value);
+  }
+})
+```
+
+#### prototype
+
+**prototype(callback)**
+
+Get the prototype object of this object. See [Object.prototype](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype?redirectlocale=en-US&redirectslug=JavaScript%2FReference%2FGlobal_Objects%2FObject%2Fprototype). Callback gets the prototype as a [[JSObject]]
+
+```javascript
+obj.prototype(function(prototype) {
+  prototype.ownPropertyNames(function(names) {
+    console.log("prototype properties:", names);
+  })
+})
 ```
