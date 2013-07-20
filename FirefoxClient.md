@@ -4,25 +4,35 @@
 
 **connect([port], [host], callback)**
 
-Create a remote debugging connection. Takes a port and host as optional first and second arguments, and
-a callback:
+Create a remote debugging connection. Port defaults to `6000` and host defaults to `localhost`.
 
 ```javascript
-client.connect(function() {
+client.connect(function(err) {
   console.log("connection established")
 });
 ```
 
-#### listTabs
+### listTabs
 
-**listTabs(callback)
+**listTabs(callback)**
 
-Get a list of all the currently open tabs (as `Tab` objects):
+Get a list of all the currently open tabs (as [[Tab]] objects):
 
-client.listTabs(function(tabs) {
+```javascript
+client.listTabs(function(err, tabs) {
   var tab = tabs[0]
   console.log("first tab:", tab.url);
 })
+```
 
+### selectedTab
 
-###
+**selectedTab(callback)**
+
+Get a list of all the currently open tabs (as [[Tab]] objects):
+
+```javascript
+client.selectedTab(function(err, tab) {
+  console.log("selected tab", tab.url);
+})
+```
