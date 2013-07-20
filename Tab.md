@@ -5,7 +5,7 @@
 
 Reload the tab:
 
-```javascript```
+```javascript
 tab.reload(function(err) {
   console.log("reloading the tab");
 });
@@ -17,7 +17,7 @@ tab.reload(function(err) {
 
 Navigate tab to a new page:
 
-```javascript```
+```javascript
 tab.navigateTo("http://github.com", function(err) {
   console.log("navigating to a new url");
 };
@@ -41,7 +41,7 @@ Call to stop receiving tab events.
 
 Fired when the page navigates. **Note**: must call `attach()` to receive these events.
 
-```javascript```
+```javascript
 tab.on("navigate", function(event) {
   console.log("navigated to:", event.url + event.title);
 };
@@ -51,7 +51,7 @@ tab.on("navigate", function(event) {
 
 Fired when the page is about to navigate. **Note**: must call `attach()` to receive these events.
 
-```javascript```
+```javascript
 tab.on("before-navigate", function(event) {
   console.log("navigating to:", event.url);
 };
