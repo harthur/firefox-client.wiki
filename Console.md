@@ -19,13 +19,13 @@ tab.Console.evaluateJS("6 + 7", function(err, resp) {
 
 **startListening(callback)**
 
-Start listening for "page-error" and "console-api-call" events from the page.
+Start listening for `"page-error"` and `"console-api-call"` events from the page.
 
 ### stopListening
 
 **stopListening(callback)**
 
-Stop listening for "page-error" and "console-api-call" events.
+Stop listening for `"page-error"` and `"console-api-call"` events.
 
 ### getCachedLogs
 
@@ -45,10 +45,18 @@ tab.Console.getCachedLogs(function(messages) {
 
 Fired when there's a new error from the page. Event object has properties  `errorMessage`, `sourceName`, `lineText`, `lineNumber`, `columnNumber`, `category`, `timeStamp`, `warning` (boolean), `error` (boolean), `exception` (boolean), `strict`, `private`. **Note**: `startListening()` must be called to receive these events.
 
-### "console-api-call"
-
 ```javascript
 tab.Console.on("page-error", function(event) {
   console.log("new error:", event.errorMessage);
+});
+```
+
+### "console-api-call"
+
+Fired when a [Console API](https://developer.mozilla.org/en-US/docs/Web/API/console) call was made from JS on the page. Event object has properties: `level`, `filename`, `lineNumber`, `functionName`, `timeStamp`, `arguments` (array of primitives or [[JSObject]]s). **Note**: `startListening()` must be called to receive these events.
+
+```javascript
+tab.Console.on("console-api-call", function(event) {
+  console.log("console." + event.level, "called");
 });
 ```
