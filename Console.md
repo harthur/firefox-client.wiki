@@ -43,7 +43,9 @@ tab.Console.getCachedLogs(function(messages) {
 
 ### "page-error"
 
-Fired when there's a new error from the page. Event object has properties  `errorMessage`, `sourceName`, `lineText`, `lineNumber`, `columnNumber`, `category`, `timeStamp`, `warning` (boolean), `error` (boolean), `exception` (boolean), `strict`, `private`. **Note**: `startListening()` must be called to receive these events.
+Fired when there's a new error from the page.
+
+Event object has properties  `errorMessage`, `sourceName`, `lineText`, `lineNumber`, `columnNumber`, `category`, `timeStamp`, `warning` (boolean), `error` (boolean), `exception` (boolean), `strict`, `private`. **Note**: `startListening()` must be called to receive these events.
 
 ```javascript
 tab.Console.on("page-error", function(event) {
@@ -53,7 +55,9 @@ tab.Console.on("page-error", function(event) {
 
 ### "console-api-call"
 
-Fired when a [Console API](https://developer.mozilla.org/en-US/docs/Web/API/console) call was made from JS on the page. Event object has properties: `level`, `filename`, `lineNumber`, `functionName`, `timeStamp`, `arguments` (array of primitives or [[JSObject]]s). **Note**: `startListening()` must be called to receive these events.
+Fired when a [Console API](https://developer.mozilla.org/en-US/docs/Web/API/console) call was made from JS on the page.
+
+Event object has properties: `level`, `filename`, `lineNumber`, `functionName`, `timeStamp`, `arguments` (array of primitives or [[JSObject]]s). **Note**: `startListening()` must be called to receive these events.
 
 ```javascript
 tab.Console.on("console-api-call", function(event) {
