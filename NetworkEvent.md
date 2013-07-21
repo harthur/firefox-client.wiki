@@ -41,7 +41,7 @@ Get the request cookies for this event:
 netEvent.getRequestCookies(function(err, cookies) {
   for (var i in cookies) {
     var cookie = cookies[i];
-    console.log(cookies[i].name + "=" + cookies[i].value);
+    console.log(cookie.name + "=" + cookie.value);
   }
 });
 ```
