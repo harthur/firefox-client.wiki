@@ -16,7 +16,7 @@ The `displayName` of the function, if that property was set on the object.
 
 ### ownPropertyNames
 
-**ownPropertyNames(callback)**
+**ownPropertyNames(cb)**
 
 See [Object.getOwnPropertyNames](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyNames)
 
@@ -28,7 +28,7 @@ obj.ownPropertyNames(function(err, names) {
 
 ### ownPropertyDescriptor
 
-**ownPropertyDescriptor(name, callback)**
+**ownPropertyDescriptor(name, cb)**
 
 See [Object.getOwnPropertyDescriptor](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/getOwnPropertyDescriptor?redirectlocale=en-US&redirectslug=JavaScript%2FReference%2FGlobal_Objects%2FObject%2FgetOwnPropertyDescriptor). Callback gets an object with properties: `configurable` (boolean), `writable` (boolean), `enumerable` (boolean), and `value` (a primitive or [[JSObject]]).
 
@@ -40,7 +40,7 @@ obj.ownPropertyDescriptor('foo', function(err, descriptor) {
 
 ### ownProperties
 
-**ownProperties(callback)**
+**ownProperties(cb)**
 
 Get all the properties of the object and not its prototype. Callback gets an object keyed on property name with property descriptor objects as values.
 
@@ -54,7 +54,7 @@ obj.ownProperties(function(err, properties) {
 
 ### prototype
 
-**prototype(callback)**
+**prototype(cb)**
 
 Get the prototype object of this object. See [Object.prototype](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype?redirectlocale=en-US&redirectslug=JavaScript%2FReference%2FGlobal_Objects%2FObject%2Fprototype). Callback gets the prototype as a [[JSObject]]
 
