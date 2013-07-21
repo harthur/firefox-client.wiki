@@ -22,7 +22,7 @@ Whether the request is an XHR request.
 
 Get the request headers for this event. Response properties: `headers`, `headerSize`.
 
-```javascript```
+```javascript
 netEvent.getRequestHeaders(function(err, resp) {
   for (var i in resp.headers) {
     var header = resp.headers[i];
@@ -37,7 +37,7 @@ netEvent.getRequestHeaders(function(err, resp) {
 
 Get the request cookies for this event:
 
-```javascript```
+```javascript
 netEvent.getRequestCookies(function(err, cookies) {
   for (var i in cookies) {
     var cookie = cookies[i];
@@ -52,17 +52,19 @@ netEvent.getRequestCookies(function(err, cookies) {
 
 Get the request's POST data, if applicable. Response properties: `postData`, `postDataDiscarded`.
 
-```javascript```
+```javascript
 netEvent.getRequestPostData(function(err, resp) {
   console.log("POST data", resp.postData);
 });
 ```
 
+### getResponseHeaders
+
 **getResponseHeaders(cb)**
 
 Get the response's headers. Response properties: `headers`, `headersSize`.
 
-```javascript```
+```javascript
 netEvent.getResponseHeaders(function(err, resp) {
   for (var i in resp.headers) {
     var header = resp.headers[i];
@@ -71,11 +73,13 @@ netEvent.getResponseHeaders(function(err, resp) {
 });
 ```
 
+### getResponseCookies
+
 **getResponseCookies(cb)**
 
 Get the request cookies for this event:
 
-```javascript```
+```javascript
 netEvent.getRequestCookies(function(err, cookies) {
   for (var i in cookies) {
     var cookie = cookies[i];
@@ -84,9 +88,29 @@ netEvent.getRequestCookies(function(err, cookies) {
 });
 ```
 
+### getResponseContent
+
 **getResponseContent(cb)**
 
+Get the response body. Response properties: `content`, `contentDiscarded` (if the body was not recorded).
+
+```javascript
+netEvent.getResponseContent(function(err, resp) {
+  console.log("response body:", response.content);
+});
+
+
+### getEventTimings
+
 **getEventTimings(cb)**
+
+Get the (HAR) timings for this event. Response properties: `timings`, `totalTime`. `timings` is an object with properties: `dns`, `connect`, `send`, `wait`, `receive`.
+
+```javascript
+netEvent.getEventTimings(function(err, resp) {
+  console.log("total time:", resp.totalTime);
+  console.log("DNS resolution time:", resp.timings.dns, "ms");
+});
 
 ## Events
 
