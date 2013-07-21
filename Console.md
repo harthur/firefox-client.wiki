@@ -2,7 +2,7 @@
 
 ### evaluateJS
 
-**evaluateJS(input, callback)**
+**evaluateJS(input, cb)**
 
 Evaluate a line of JavaScript in the context of the tab's page. Callback gets object with properties `result` (a primitive or [[JSObject]]), `exception`, `exceptionMessage`.
 
@@ -17,19 +17,19 @@ tab.Console.evaluateJS("6 + 7", function(err, resp) {
 
 ### startListening
 
-**startListening(callback)**
+**startListening(cb)**
 
 Start listening for `"page-error"` and `"console-api-call"` events from the page.
 
 ### stopListening
 
-**stopListening(callback)**
+**stopListening(cb)**
 
 Stop listening for `"page-error"` and `"console-api-call"` events.
 
 ### getCachedLogs
 
-**getCachedLogs(callback)**
+**getCachedLogs(cb)**
 
 Get the page errors and console logs so far for the page, including logs from before `startListening()` was called. **Note** `startListening()` must be called and completed before this.
 
