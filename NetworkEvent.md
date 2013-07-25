@@ -111,6 +111,7 @@ netEvent.getEventTimings(function(err, resp) {
   console.log("total time:", resp.totalTime);
   console.log("DNS resolution time:", resp.timings.dns, "ms");
 });
+```
 
 ## Events
 
