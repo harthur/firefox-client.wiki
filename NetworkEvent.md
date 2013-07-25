@@ -98,7 +98,7 @@ Get the response body. Response properties: `content`, `contentDiscarded` (if th
 netEvent.getResponseContent(function(err, resp) {
   console.log("response body:", response.content);
 });
-
+```
 
 ### getEventTimings
 
