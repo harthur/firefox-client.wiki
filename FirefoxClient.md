@@ -29,7 +29,7 @@ client.listTabs(function(err, tabs) {
 
 **selectedTab(callback)**
 
-Get a list of all the currently open tabs (as [[Tab]] objects):
+Get the currently selected tab (as a [[Tab]] object):
 
 ```javascript
 client.selectedTab(function(err, tab) {
