@@ -20,7 +20,7 @@ Navigate tab to a new page:
 ```javascript
 tab.navigateTo("http://github.com", function(err) {
   console.log("navigating to a new url");
-};
+});
 ```
 
 ### attach
@@ -44,7 +44,7 @@ Fired when the page navigates. **Note**: must call `attach()` to receive these e
 ```javascript
 tab.on("navigate", function(event) {
   console.log("navigated to:", event.url + event.title);
-};
+});
 ```
 
 ### before-navigate
@@ -54,5 +54,5 @@ Fired when the page is about to navigate. **Note**: must call `attach()` to rece
 ```javascript
 tab.on("before-navigate", function(event) {
   console.log("navigating to:", event.url);
-};
+});
 ```
